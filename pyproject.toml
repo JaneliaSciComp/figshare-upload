@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "figshare-upload"
+dynamic = ["version"]
+description = "Create a draft figshare item, validate its authors against DIS, and upload a file"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "BSD-3-Clause"}
+authors = [{name = "Rob Svirskas"}]
+keywords = ["figshare", "upload", "doi", "metadata"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: BSD License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = [
+    "inquirer>=3.4",
+    "pymongo>=4.6",
+    "requests>=2.31",
+    "jrc_common @ git+https://github.com/JaneliaSciComp/jrc_common.git",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.9"]
+
+[project.scripts]
+figshare-upload = "figshare_upload.cli:run"
+
+[project.urls]
+Homepage = "https://github.com/JaneliaSciComp/figshare-upload"
+Issues = "https://github.com/JaneliaSciComp/figshare-upload/issues"
+
+[tool.hatch.version]
+path = "src/figshare_upload/__init__.py"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/figshare_upload"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-markers", "--strict-config"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]

@@ -1,0 +1,9 @@
+{
+  "title": "Example dataset title",
+  "description": "What the dataset contains and how it was produced.",
+  "type": "dataset",
+  "keywords": ["imaging", "neuroscience"],
+  "authors": ["0000-0000-0000-0000", "Given Family"],
+  "categories": ["Automated software engineering"],
+  "license": "CC BY 4.0"
+}

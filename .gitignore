@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pixi/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.env
+# Debug output written by every run (contains item metadata and API responses)
+figshare_upload_*.json
